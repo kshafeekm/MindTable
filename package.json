@@ -1,0 +1,24 @@
+{
+  "name": "mindtable",
+  "version": "0.1.0",
+  "description": "MindTable - AI-Powered Multi-Agent Simulation Engine",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others -n \"backend,frontend\" -c \"green,cyan\" \"npm run backend\" \"npm run frontend\"",
+    "frontend": "cd frontend && npm run dev",
+    "backend": "cd backend && uvicorn main:app --reload --port 5001",
+    "build": "cd frontend && npm run build",
+    "setup": "npm install && cd frontend && npm install",
+    "setup:backend": "cd backend && pip install -r requirements-dev.txt",
+    "setup:all": "npm run setup && npm run setup:backend",
+    "test": "cd backend && pytest",
+    "lint": "cd frontend && npm run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
